@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Футбол в Санкт-Петербурге</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 10, 20, 0.65);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #0f172a;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+header {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #16a34a;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #22c55e;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 20px;
+    width: 280px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #334155;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.stats {
+    background: #16a34a;
+}
+
+.stats h2 {
+    margin-bottom: 20px;
+}
+
+.counter {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.cta {
+    background: linear-gradient(45deg, #16a34a, #22c55e);
+}
+
+footer {
+    background: #0b1120;
+    padding: 30px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="video.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1>Football SPB</h1>
+        <p>Премиальные тренировки по футболу в Санкт-Петербурге</p>
+        <a href="#join" class="btn">Записаться</a>
+    </div>
+
+</header>
+
+<section>
+    <h2>Почему выбирают нас?</h2>
+    <div class="features">
+        <div class="card">
+            <h3>⚽ Профессиональные тренеры</h3>
+            <p>Лицензированные специалисты с опытом работы в академиях и клубах.</p>
+        </div>
+        <div class="card">
+            <h3>🏟 Современные поля</h3>
+            <p>Тренировки проходят на качественных покрытиях круглый год.</p>
+        </div>
+        <div class="card">
+            <h3>🏆 Турниры и соревнования</h3>
+            <p>Регулярное участие в городских и региональных турнирах.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <h2>Наша статистика</h2>
+    <div class="counter" id="counter">0</div>
+    <p>Игроков уже тренируются с нами</p>
+</section>
+
+<section id="join" class="cta">
+    <h2>Стань частью команды!</h2>
+    <p>Оставь заявку и начни тренироваться уже сегодня.</p>
+    <br>
+    <a href="#" class="btn" onclick="showAlert()">Оставить заявку</a>
+</section>
+
+<footer>
+    © 2026 Футбол СПб | Все права защищены
+</footer>
+
+<script>
+// Анимация счетчика
+let count = 0;
+let target = 350;
+let counter = document.getElementById('counter');
+
+let interval = setInterval(() => {
+    count += 5;
+    counter.innerText = count;
+    if(count >= target) {
+        clearInterval(interval);
+    }
+}, 30);
+
+// Кнопка заявки
+function showAlert() {
+    alert("Спасибо за интерес! Мы свяжемся с вами в ближайшее время ⚽");
+}
+</script>
+
+</body>
+</html>
